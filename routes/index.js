@@ -14,5 +14,12 @@ router.get('/create', async function(req, res) {
   res.send(createduser);
 });
 
+router.get('/delete', async function(req, res){
+const deleteUser = await userModel.findOneAndDelete({
+  username: "Adeel",
+})
+res.send(deleteUser);
+})
+
 
 module.exports = router;
